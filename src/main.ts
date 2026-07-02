@@ -1,6 +1,6 @@
-import { scaleFactor } from "./constants";
+import { dialogueData, scaleFactor } from "./constants";
 import { k } from "./kaplayCtx";
-import { setCamScale } from "./utils";
+import { displayDialogue, setCamScale } from "./utils";
 
 k.loadSprite("spritesheet", "./spritesheet.png", {
   sliceX: 39,
@@ -64,6 +64,15 @@ k.scene("main", async () => {
           k.pos(boundary.x, boundary.y),
           boundary.name,
         ]);
+
+        if (boundary.name) {
+          player.onCollide(boundary.name, () => {
+            player.isInDialogue = true;
+            displayDialogue(dialogueData[boundary.name], () => {
+              player.isInDialogue = false;
+            });
+          });
+        }
       }
     } else if (layer.name === "spawns") {
       for (const entity of layer.objects) {

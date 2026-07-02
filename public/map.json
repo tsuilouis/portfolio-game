@@ -133,18 +133,6 @@
                 }, 
                 {
                  "height":16,
-                 "id":15,
-                 "name":"exit",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":16,
-                 "x":192,
-                 "y":320
-                }, 
-                {
-                 "height":16,
                  "id":16,
                  "name":"",
                  "opacity":1,
@@ -477,6 +465,18 @@
                  "width":11.5,
                  "x":82.25,
                  "y":115.25
+                }, 
+                {
+                 "height":16,
+                 "id":15,
+                 "name":"exit",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":192,
+                 "y":320
                 }],
          "opacity":1,
          "type":"objectgroup",
