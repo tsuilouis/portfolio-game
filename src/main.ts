@@ -78,11 +78,11 @@ k.scene("main", async () => {
     }
   }
 
-  setCamScale(k);
+  // setCamScale(k);
 
-  k.onResize(() => {
-    setCamScale(k);
-  });
+  // k.onResize(() => {
+  //   setCamScale(k);
+  // });
 
   k.onUpdate(() => {
     k.setCamPos(player.pos.x, player.pos.y - 200);
