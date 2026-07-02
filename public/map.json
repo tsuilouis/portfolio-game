@@ -419,27 +419,27 @@
                  "y":227.25
                 }, 
                 {
-                 "height":12.25,
+                 "height":16.25,
                  "id":55,
                  "name":"about",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":11.75,
-                 "x":114.25,
+                 "width":13,
+                 "x":113.5,
                  "y":209.25
                 }, 
                 {
-                 "height":10.25,
+                 "height":15,
                  "id":57,
                  "name":"education",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":13.75,
-                 "x":145,
+                 "width":13.5,
+                 "x":145.25,
                  "y":210.75
                 }, 
                 {
@@ -465,6 +465,18 @@
                  "width":13,
                  "x":65.25,
                  "y":162
+                }, 
+                {
+                 "height":9.75,
+                 "id":63,
+                 "name":"drawer",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":11.5,
+                 "x":82.25,
+                 "y":115.25
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -510,7 +522,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":63,
+ "nextobjectid":65,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
