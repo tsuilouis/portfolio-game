@@ -7,11 +7,11 @@ k.loadSprite("spritesheet", "./spritesheet.png", {
   sliceY: 31,
   anims: {
     "idle-down": 936,
-    "walk-down": { from: 936, to: 939, loop: true, speed: 8 },
+    "walk-down": { from: 936, to: 939, loop: false, speed: 8 },
     "idle-side": 975,
-    "walk-side": { from: 975, to: 978, loop: true, speed: 8 },
+    "walk-side": { from: 975, to: 978, loop: false, speed: 8 },
     "idle-up": 1014,
-    "walk-up": { from: 1014, to: 1017, loop: true, speed: 8 },
+    "walk-up": { from: 1014, to: 1017, loop: false, speed: 8 },
   },
 });
 
@@ -129,6 +129,50 @@ k.scene("main", async () => {
     if (Math.abs(mouseAngle) < lowerBound) {
       player.flipX = true;
       if (player.getCurAnim()?.name !== "walk-side") player.play("walk-side");
+      player.direction = "left";
+      return;
+    }
+  });
+
+  k.onMousePress((mouseBtn) => {
+    if (mouseBtn !== "left" || player.isInDialogue) return;
+
+    const worldMousePos = k.toWorld(k.mousePos());
+    player.moveTo(worldMousePos, player.speed);
+
+    const mouseAngle = player.pos.angle(worldMousePos);
+
+    const lowerBound = 45;
+    const upperBound = 135;
+
+    if (
+      mouseAngle > lowerBound &&
+      mouseAngle < upperBound
+    ) {
+      player.play("walk-up", { speed: 16, });
+      player.direction = "up";
+      return;
+    }
+
+    if (
+      mouseAngle < -lowerBound &&
+      mouseAngle > -upperBound
+    ) {
+      player.play("walk-down", { speed: 16, });
+      player.direction = "down";
+      return;
+    }
+
+    if (Math.abs(mouseAngle) > upperBound) {
+      player.flipX = false;
+      player.play("walk-side", { speed: 16, });
+      player.direction = "right";
+      return;
+    }
+
+    if (Math.abs(mouseAngle) < lowerBound) {
+      player.flipX = true;
+      player.play("walk-side", { speed: 16, });
       player.direction = "left";
       return;
     }
