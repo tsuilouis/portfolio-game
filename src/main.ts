@@ -68,6 +68,15 @@ k.scene("main", async () => {
         if (boundary.name) {
           player.onCollide(boundary.name, () => {
             player.isInDialogue = true;
+            mouseDownController.paused = true;
+            if (player.direction === "down") {
+              player.play("idle-down");
+            } else if (player.direction === "up") {
+              player.play("idle-up");
+            } else {
+              player.play("idle-side");
+            }
+
             displayDialogue(dialogueData[boundary.name], () => {
               player.isInDialogue = false;
             });
@@ -94,11 +103,11 @@ k.scene("main", async () => {
   // });
 
   k.onUpdate(() => {
-    k.setCamPos(player.pos.x, player.pos.y - 200);
+    k.setCamPos(player.pos.x, player.pos.y - 50);
   });
 
-  k.onMouseDown((mouseBtn) => {
-    if (mouseBtn !== "left" || player.isInDialogue) return;
+  const mouseDownController = k.onMouseDown(["left"], () => {
+    if (player.isInDialogue) return;
 
     const worldMousePos = k.toWorld(k.mousePos());
     player.moveTo(worldMousePos, player.speed);
@@ -143,8 +152,9 @@ k.scene("main", async () => {
     }
   });
 
-  k.onMousePress((mouseBtn) => {
-    if (mouseBtn !== "left" || player.isInDialogue) return;
+  k.onMousePress(["left"], () => {
+    if (player.isInDialogue) return;
+    mouseDownController.paused = false;
 
     const worldMousePos = k.toWorld(k.mousePos());
     player.moveTo(worldMousePos, player.speed);
@@ -187,7 +197,9 @@ k.scene("main", async () => {
     }
   });
 
-  k.onMouseRelease(() => {
+  k.onMouseRelease("left", () => {
+    if (player.isInDialogue) return;
+
     if (player.direction === "down") {
       player.play("idle-down");
       return;
