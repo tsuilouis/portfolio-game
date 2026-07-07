@@ -12,6 +12,7 @@ k.loadSprite("spritesheet", "./spritesheet.png", {
     "walk-side": { from: 975, to: 978, loop: false, speed: 8 },
     "idle-up": 1014,
     "walk-up": { from: 1014, to: 1017, loop: false, speed: 8 },
+    "guide-down": { frames: [866, 867, 866], loop: true, speed: 2 },
   },
 });
 
@@ -39,6 +40,22 @@ k.scene("main", async () => {
       isInDialogue: false,
     },
     "player",
+  ]);
+
+  const guide = k.make([
+    k.sprite("spritesheet", { anim: "guide-down" }),
+    k.area({
+      shape: new k.Rect(k.vec2(), 16, 16),
+    }),
+    k.body({ isStatic: true }),
+    k.anchor("center"),
+    k.pos(),
+    k.scale(scaleFactor),
+    {
+      speed: 500,
+      direction: "down",
+    },
+    "guide",
   ]);
 
   const layers = mapData.layers;
@@ -90,9 +107,30 @@ k.scene("main", async () => {
             (map.pos.x + entity.x) * scaleFactor,
             (map.pos.y + entity.y) * scaleFactor
           );
-          k.add(player);
+        } else if (entity.name === "guide-spawn") {
+          guide.pos = k.vec2(
+            (map.pos.x + entity.x) * scaleFactor,
+            (map.pos.y + entity.y) * scaleFactor
+          );
+          player.onCollide("guide", () => {
+            player.isInDialogue = true;
+            mouseDownController.paused = true;
+            if (player.direction === "down") {
+              player.play("idle-down");
+            } else if (player.direction === "up") {
+              player.play("idle-up");
+            } else {
+              player.play("idle-side");
+            }
+
+            displayDialogue(dialogueData["guide"], () => {
+              player.isInDialogue = false;
+            });
+          });
         }
       }
+      k.add(guide);
+      k.add(player);
     }
   }
 
