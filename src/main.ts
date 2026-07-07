@@ -13,6 +13,8 @@ k.loadSprite("spritesheet", "./spritesheet.png", {
     "idle-up": 1014,
     "walk-up": { from: 1014, to: 1017, loop: false, speed: 8 },
     "guide-down": { frames: [866, 867, 866], loop: true, speed: 2 },
+    "guide-side": { frames: [868, 869, 868], loop: true, speed: 2 },
+    "guide-up": { frames: [905, 906, 905], loop: true, speed: 2 },
   },
 });
 
@@ -112,23 +114,38 @@ k.scene("main", async () => {
             (map.pos.x + entity.x) * scaleFactor,
             (map.pos.y + entity.y) * scaleFactor
           );
-          player.onCollide("guide", () => {
-            player.isInDialogue = true;
-            mouseDownController.paused = true;
-            if (player.direction === "down") {
-              player.play("idle-down");
-            } else if (player.direction === "up") {
-              player.play("idle-up");
-            } else {
-              player.play("idle-side");
-            }
-
-            displayDialogue(dialogueData["guide"], () => {
-              player.isInDialogue = false;
-            });
-          });
         }
       }
+
+      player.onCollide("guide", () => {
+        player.isInDialogue = true;
+        mouseDownController.paused = true;
+        if (player.direction === "down") {
+          player.play("idle-down");
+        } else if (player.direction === "up") {
+          player.play("idle-up");
+        } else {
+          player.play("idle-side");
+        }
+
+        displayDialogue(dialogueData["guide"], () => {
+          player.isInDialogue = false;
+        });
+      });
+      guide.onCollide("player", (_, collision) => {
+        if (collision?.isBottom()) {
+          guide.play("guide-down");
+        } else if (collision?.isTop()) {
+          guide.play("guide-up");
+        } else if (collision?.isLeft()) {
+          guide.flipX = true;
+          guide.play("guide-side");
+        } else if (collision?.isRight()) {
+          guide.flipX = false;
+          guide.play("guide-side");
+        }
+      });
+
       k.add(guide);
       k.add(player);
     }
