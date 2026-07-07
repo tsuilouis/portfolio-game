@@ -98,6 +98,7 @@ k.scene("main", async () => {
 
             displayDialogue(dialogueData[boundary.name], () => {
               player.isInDialogue = false;
+              document.getElementById("game")?.focus();
             });
           });
         }
@@ -130,6 +131,7 @@ k.scene("main", async () => {
 
         displayDialogue(dialogueData["guide"], () => {
           player.isInDialogue = false;
+          document.getElementById("game")?.focus();
         });
       });
       guide.onCollide("player", (_, collision) => {
@@ -265,6 +267,88 @@ k.scene("main", async () => {
     }
     player.play("idle-side");
   });
+
+  k.onKeyDown("up", () => {
+    if (player.isInDialogue) return;
+    player.direction = "up";
+
+    if (!k.isKeyDown(["left", "right", "down"])) {
+      if (player.getCurAnim()?.name !== "walk-up") player.play("walk-up");
+      player.move(0, -player.speed);
+    } else {
+      player.play("idle-up");
+    }
+  });
+
+  k.onKeyRelease("up", () => {
+    if (player.isInDialogue) return;
+    if (!k.isKeyDown(["left", "right", "down"])) {
+      player.play("idle-up");
+    }
+  });
+
+  k.onKeyDown("down", () => {
+    if (player.isInDialogue) return;
+
+    player.direction = "down";
+
+    if (!k.isKeyDown(["left", "right", "up"])) {
+      if (player.getCurAnim()?.name !== "walk-down") player.play("walk-down");
+      player.move(0, player.speed);
+    } else {
+      player.play("idle-down");
+    }
+  });
+
+  k.onKeyRelease("down", () => {
+    if (player.isInDialogue) return;
+    if (!k.isKeyDown(["left", "right", "up"])) {
+      player.play("idle-down");
+    }
+  });
+
+  k.onKeyDown("left", () => {
+    if (player.isInDialogue) return;
+
+    player.flipX = true;
+    player.direction = "left";
+
+    if (!k.isKeyDown(["up", "down", "right"])) {
+      if (player.getCurAnim()?.name !== "walk-side") player.play("walk-side");
+      player.move(-player.speed, 0);
+    } else {
+      player.play("idle-side");
+    }
+  });
+
+  k.onKeyRelease("left", () => {
+    if (player.isInDialogue) return;
+    if (!k.isKeyDown(["up", "down", "right"])) {
+      player.play("idle-side");
+    }
+  });
+
+  k.onKeyDown("right", () => {
+    if (player.isInDialogue) return;
+
+    player.flipX = false;
+    player.direction = "right";
+
+    if (!k.isKeyDown(["up", "down", "left"])) {
+      if (player.getCurAnim()?.name !== "walk-side") player.play("walk-side");
+      player.move(player.speed, 0);
+    } else {
+      player.play("idle-side");
+    }
+  });
+
+  k.onKeyRelease("right", () => {
+    if (player.isInDialogue) return;
+    if (!k.isKeyDown(["up", "down", "left"])) {
+      player.play("idle-side");
+    }
+  });
+
 });
 
 k.go("main");

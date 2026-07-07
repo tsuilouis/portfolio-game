@@ -30,6 +30,12 @@ export function displayDialogue(text: string, onDisplayEnd: () => void) {
   }
 
   closeBtn!.addEventListener("click", onCloseBtnClick);
+
+  addEventListener("keypress", (key) => {
+    if (key.code === "Enter") {
+      closeBtn!.click();
+    }
+  });
 }
 
 export function setCamScale(k: KAPLAYCtx) {
