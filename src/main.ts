@@ -1,6 +1,6 @@
 import { dialogueData, scaleFactor } from "./constants";
 import { k } from "./kaplayCtx";
-import { displayDialogue, setCamScale } from "./utils";
+import { displayDialogue } from "./utils";
 
 k.loadSprite("spritesheet", "./spritesheet.png", {
   sliceX: 39,
@@ -152,12 +152,6 @@ k.scene("main", async () => {
       k.add(player);
     }
   }
-
-  // setCamScale(k);
-
-  // k.onResize(() => {
-  //   setCamScale(k);
-  // });
 
   k.onUpdate(() => {
     k.setCamPos(player.pos.x, player.pos.y - 50);
