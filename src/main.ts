@@ -349,6 +349,12 @@ k.scene("main", async () => {
     }
   });
 
+  player.isInDialogue = true;
+  displayDialogue(dialogueData["guide"], () => {
+    player.isInDialogue = false;
+    document.getElementById("game")?.focus();
+  });
+
 });
 
 k.go("main");
