@@ -1,17 +1,17 @@
 import type { KAPLAYCtx } from "kaplay";
 
 export function displayDialogue(text: string, onDisplayEnd: () => void) {
-  const dialogueUI = document.getElementById("textbox-container");
-  const dialogue = document.getElementById("dialogue");
+  const dialogueUI = document.getElementById("textbox-container")!;
+  const dialogue = document.getElementById("dialogue")!;
 
-  dialogueUI!.style.display = "block";
+  dialogueUI.classList.toggle("hidden");
 
   let index = 0;
   let currentText = "";
   const intervalRef = setInterval(() => {
     if (index < text.length) {
       currentText += text[index];
-      dialogue!.innerHTML = currentText;
+      dialogue.innerHTML = currentText;
       index++;
       return;
     }
@@ -19,21 +19,21 @@ export function displayDialogue(text: string, onDisplayEnd: () => void) {
     clearInterval(intervalRef);
   }, 5);
 
-  const closeBtn = document.getElementById("close");
+  const closeBtn = document.getElementById("close")!;
 
   function onCloseBtnClick() {
     onDisplayEnd();
-    dialogueUI!.style.display = "none";
-    dialogue!.innerHTML = "";
+    dialogueUI.classList.toggle("hidden");
+    dialogue.innerHTML = "";
     clearInterval(intervalRef);
-    closeBtn!.removeEventListener("click", onCloseBtnClick);
+    closeBtn.removeEventListener("click", onCloseBtnClick);
   }
 
-  closeBtn!.addEventListener("click", onCloseBtnClick);
+  closeBtn.addEventListener("click", onCloseBtnClick);
 
   addEventListener("keypress", (key) => {
     if (key.code === "Enter") {
-      closeBtn!.click();
+      closeBtn.click();
     }
   });
 }
