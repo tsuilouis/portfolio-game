@@ -14,8 +14,8 @@ export const dialogueData: Record<string, string> = {
   game: `Video games are one of my hobbies! I love my 2D games and Metroidvanias. My proudest accomplishments have been reaching
     Master 2 in StarCraft II with Terran and getting Legend in Hearthstone.`,
   guide: `Welcome to this interactive portfolio from Louis Tsui, a software developer residing in Toronto, Canada.
-    Move your character by tapping/clicking around or with the arrow keys on your keyboard.
-    When your character comes into close contact with various objects on the map, dialogue will appear!`,
+    Move your character by tapping/clicking around or with keyboard arrow keys.
+    When your character comes into contact with objects on the map, dialogue will appear! Movement is disabled until you close the dialogue.`,
   houseplant: `It's a houseplant. Improves the ambience of the room, if I do say so myself.`,
   pc: `If you'd like, check out my <a href="https://tsuilouis.github.io/" target="_blank">personal website</a>.
     You can also find me on <a href="https://github.com/tsuilouis" target="_blank">GitHub</a>,
