@@ -37,6 +37,8 @@ body {
 .ui-text {
   margin: 0;
   user-select: none;
+  max-height: 20svh;
+  overflow-x: auto;
 }
 
 .ui-close-btn {
